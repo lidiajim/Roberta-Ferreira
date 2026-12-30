@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contacto — Roberta Ferreira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    // Favicon: busca en la carpeta una imagen llamada "Flaticon"
+    (function () {
+      var ext = ['png', 'ico', 'svg', 'jpg', 'jpeg', 'webp', 'PNG', 'ICO', 'JPG'], i = 0;
+      function tryNext() {
+        if (i >= ext.length) return;
+        var url = encodeURI('Flaticon.' + ext[i]), img = new Image();
+        img.onload = function () {
+          var link = document.createElement('link');
+          link.rel = 'icon';
+          link.href = url;
+          document.head.appendChild(link);
+        };
+        img.onerror = function () { i++; tryNext(); };
+        img.src = url;
+      }
+      tryNext();
+    })();
+  </script>
+  <style>
+/* =========================================
+   Roberta Ferreira — estilos
+   Diseño base: 1440px de ancho
+   ========================================= */
+
+:root {
+  --bg: #f4f3f1;
+  --text: #1f1f1f;
+  --muted: #9b9a97;
+  --placeholder: #d7d6d3;
+  --footer-bg: #9f9f9f;
+
+  --pad-x: 58px;
+
+  /* 1 unidad = 1px a 1440px de ancho; escala proporcionalmente por debajo */
+  --u: calc(min(100vw, 1440px) / 1440);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Reserva siempre el hueco de la barra de scroll: sin salto tras el splash */
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Recuadros grises en lugar de fotos */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--placeholder);
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* Foto real: rellena el recuadro y se recorta sin deformarse */
+.ph {
+  position: relative;
+}
+
+.ph__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.ph.has-img .ph__img {
+  opacity: 1;
+}
+
+.ph.has-img span {
+  display: none;
+}
+
+.ph span {
+  font-size: 13px;
+  color: #8f8e8b;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px var(--pad-x) 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Hueco para la cabecera fija */
+main {
+  padding-top: 52px;
+}
+
+/* Franja desenfocada detrás de la cabecera al hacer scroll */
+.header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 76px;
+  transform: translateX(-50%);
+  background: rgba(244, 243, 241, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.header.is-scrolled::after {
+  opacity: 1;
+}
+
+.header.is-open::after {
+  opacity: 0;
+}
+
+/* Panel desenfocado que cae desde arriba al abrir el menú */
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 260px;
+  transform: translateX(-50%);
+  background: rgba(244, 243, 241, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(110%);
+  backdrop-filter: blur(22px) saturate(110%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+  z-index: -1;
+}
+
+.header.is-open::before {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.45s ease, visibility 0s;
+}
+
+.brand {
+  display: flex;
+  height: 24px;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* Logo: imagen "Logo (1)" de la carpeta; si no está, recuadro gris */
+.brand__logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.brand__logo.has-img {
+  background: transparent;
+}
+
+.brand__logo .ph__img {
+  object-fit: contain;
+}
+
+.nav__list {
+  display: flex;
+  gap: clamp(32px, 5.07vw, 73px);
+  list-style: none;
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  display: block;
+  height: 24px;
+  line-height: 24px;
+  font-size: 15px;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"],
+.header.is-open .nav__link {
+  color: var(--text);
+}
+
+/* Submenú de Obra */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 22px;
+  list-style: none;
+  white-space: nowrap;
+  visibility: hidden;
+  transition: visibility 0s linear 0.45s;
+}
+
+.header.is-open .submenu {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.submenu li {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.header.is-open .submenu li {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.header.is-open .submenu li:nth-child(1) { transition-delay: 0.05s; }
+.header.is-open .submenu li:nth-child(2) { transition-delay: 0.10s; }
+.header.is-open .submenu li:nth-child(3) { transition-delay: 0.15s; }
+.header.is-open .submenu li:nth-child(4) { transition-delay: 0.20s; }
+.header.is-open .submenu li:nth-child(5) { transition-delay: 0.25s; }
+
+.submenu a {
+  display: block;
+  font-size: 15px;
+  line-height: 29px;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.submenu a:hover,
+.submenu a:focus-visible,
+.submenu a[aria-current="page"] {
+  color: var(--text);
+}
+
+/* Botón de menú (solo móvil) */
+.menu-toggle {
+  display: none;
+  position: relative;
+  z-index: 2;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---------- Cursor personalizado ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.cursor {
+  mix-blend-mode: difference;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor.is-link::before {
+  transform: translate(-50%, -50%) scale(3.4);
+}
+
+.cursor.is-drag::before {
+  transform: translate(-50%, -50%) scale(5.5);
+}
+
+.cursor.is-down::before {
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+.cursor.is-drag.is-down::before {
+  transform: translate(-50%, -50%) scale(4.5);
+}
+
+.cursor.is-text::before {
+  opacity: 0;
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
+
+/* ---------- Cita ---------- */
+.intro {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.intro__quote {
+  max-width: 480px;
+  margin-top: 125px;
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: -0.005em;
+  color: #2a2a2a;
+}
+
+/* ---------- Proyectos ---------- */
+.work {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.work__label {
+  margin-top: 64px;
+  margin-left: calc(559 * var(--u)); /* alineado con la columna central */
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.projects {
+  display: grid;
+  /* izquierda | hueco | centro | hueco | derecha */
+  grid-template-columns: 433fr 126fr 323fr 124fr 323fr;
+  margin-top: 44px;
+}
+
+.col {
+  display: grid;
+  align-items: start;
+}
+
+.col--left  { grid-column: 1; }
+.col--mid   { grid-column: 3; }
+.col--right { grid-column: 5; }
+
+/* Todos los proyectos de una columna comparten celda
+   y se colocan por su distancia desde arriba */
+.project {
+  grid-area: 1 / 1;
+  display: block;
+  margin-top: calc(var(--top) * var(--u));
+}
+
+/* Scapar: algo más estrecho y desplazado a la derecha */
+.project--inset {
+  width: 87%;
+  margin-left: 13%;
+}
+
+/* Paisajes: más ancho, empieza antes de la columna derecha */
+.project--wide {
+  width: 134.6%;
+  margin-left: -34.9%;
+}
+
+.project__title {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.project__meta {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Zoom suave al pasar el cursor por un proyecto */
+.ph__img,
+.ph span {
+  transform: scale(1);
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.project:hover .ph__img,
+.project:focus-visible .ph__img,
+.project:hover .ph span {
+  transform: scale(1.04);
+}
+
+/* Fade que aclara la imagen */
+.project:hover .ph,
+.project:focus-visible .ph {
+  opacity: 0.85;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .project:hover .ph__img,
+  .project:hover .ph span {
+    transform: none;
+  }
+}
+
+/* ---------- Página de obra (Cerámica) ---------- */
+.obra-intro {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.obra-intro__title {
+  margin-top: 125px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.obra-intro__text {
+  max-width: 430px;
+  margin-top: 52px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.obra-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.obra-row {
+  display: grid;
+  align-items: start;
+  column-gap: calc(69 * var(--u));
+}
+
+.obra-row--a {
+  grid-template-columns: 512fr 280fr 397fr;
+  margin-top: calc(164 * var(--u));
+}
+
+.obra-row--b {
+  grid-template-columns: 280fr 512fr 397fr;
+  margin-top: calc(220 * var(--u));
+}
+
+.obra-row .project {
+  grid-area: auto;
+}
+
+.obra-row .project__title {
+  margin-top: 34px;
+  font-size: 16px;
+}
+
+.page-obra + .footer {
+  margin-top: 110px;
+}
+
+/* ---------- Galería orgánica (Pintura / Investigación) ---------- */
+.gallery {
+  margin-top: calc(164 * var(--u));
+}
+
+.gallery__row {
+  display: grid;
+  align-items: start;
+  column-gap: calc(69 * var(--u));
+}
+
+.gallery__row + .gallery__row {
+  margin-top: calc(200 * var(--u));
+}
+
+.gallery__item {
+  margin: calc(var(--top) * var(--u)) 0 0;
+}
+
+/* ---------- Contacto ---------- */
+.contact {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 837fr 489fr;
+  margin-top: 52px;
+}
+
+.contact__text {
+  max-width: 430px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.contact__links {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.contact__links a {
+  transition: color 0.25s ease;
+}
+
+.contact__links a:hover {
+  color: var(--text);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-form__lead {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 46px;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid #8f8e8b;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: var(--text);
+}
+
+.btn {
+  margin-top: 24px;
+  padding: 0 34px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: #e2e1dd;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: #d4d3ce;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page-obra:has(.contact) + .footer {
+  margin-top: 64px;
+}
+
+/* ---------- Biografía ---------- */
+.bio__quote {
+  margin-top: 125px;
+}
+
+.bio {
+  display: grid;
+  grid-template-columns: 613fr 713fr;
+  align-items: start;
+  max-width: 1440px;
+  margin: 60px auto 0;
+  padding: 0 var(--pad-x);
+}
+
+.bio__text {
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.bio__text p {
+  text-indent: 22px;
+}
+
+.bio__text p + p {
+  margin-top: 24px;
+}
+
+.taller {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.taller__grid {
+  display: grid;
+  grid-template-columns: 266fr 321fr 266fr 266fr;
+  grid-template-rows: auto;
+  column-gap: calc(69 * var(--u));
+  align-items: start;
+  margin-top: 55px;
+}
+
+.taller__item {
+  grid-row: 1;
+  margin: calc(var(--top) * var(--u)) 0 0;
+}
+
+.taller__item figcaption {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+/* Bloque de créditos antes del footer */
+.credits {
+  margin-top: 90px;
+  background: #e9e8e5;
+}
+
+.credits__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 50px var(--pad-x) 52px;
+}
+
+.credits__title {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.credits__list {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 41px;
+  color: var(--text);
+}
+
+.page-bio + .footer {
+  margin-top: 110px;
+}
+
+/* ---------- Página de proyecto ---------- */
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 113px var(--pad-x) 0;
+}
+
+.proj-head__title {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.proj-head__subtitle {
+  margin-top: 4px;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* Dibujo: imagen "<Proyecto> (Dibujo)" sin recortar */
+.proj-head__drawing {
+  flex: none;
+  width: 130px;
+  height: 128px;
+  margin-right: 46px;
+}
+
+.proj-head__drawing span {
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.proj-head__drawing.has-img {
+  background: transparent;
+}
+
+.proj-head__drawing .ph__img {
+  object-fit: contain;
+}
+
+.proj-body {
+  display: grid;
+  grid-template-columns: 656fr 489fr;
+  column-gap: calc(181 * var(--u));
+  align-items: start;
+  max-width: 1440px;
+  margin: 48px auto 0;
+  padding: 0 var(--pad-x);
+}
+
+.proj-meta {
+  margin-top: 14px;
+  list-style: none;
+  font-size: 16px;
+  line-height: 29px;
+  color: var(--text);
+}
+
+.proj-meta span {
+  color: var(--muted);
+}
+
+.proj-block {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  margin-bottom: 48px;
+}
+
+.proj-block__num,
+.proj-block__title {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.proj-block__text {
+  grid-column: 2;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.proj-body__small {
+  width: calc(100% - 56px);
+  margin-left: 56px;
+}
+
+/* Carrusel infinito */
+.carousel {
+  margin-top: 130px;
+  overflow: hidden;
+  padding-left: var(--pad-x);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.carousel__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.carousel__set {
+  display: flex;
+  align-items: flex-start;
+  gap: 65px;
+  padding-right: 65px;
+}
+
+.carousel__item {
+  flex: none;
+  width: 370px;
+}
+
+.carousel .ph__img {
+  pointer-events: none;
+}
+
+/* En pantallas táctiles el carrusel usa el scroll nativo del dedo */
+.carousel.is-native {
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel.is-native::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel.is-native .carousel__track {
+  transform: none !important;
+}
+
+/* Barra para saltar de proyecto */
+.proj-nav {
+  margin-top: 95px;
+  background: #e9e8e5;
+}
+
+.proj-nav__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  height: 125px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.proj-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  font-size: 16px;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.proj-nav__link:hover,
+.proj-nav__link:focus-visible {
+  color: var(--text);
+}
+
+.proj-nav__arrow {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.proj-nav__link--prev:hover .proj-nav__arrow {
+  transform: translateX(-4px);
+}
+
+.proj-nav__link--next:hover .proj-nav__arrow {
+  transform: translateX(4px);
+}
+
+.page-project + .footer {
+  margin-top: 0;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 64px;
+  padding: 32px var(--pad-x) 28px;
+  background: var(--footer-bg);
+  color: #fff;
+}
+
+.footer__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__tagline {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.footer__contact {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.footer__contact a:hover {
+  text-decoration: underline;
+}
+
+.footer__copy {
+  margin-top: auto;
+  padding-top: 56px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer__thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ph--thumb {
+  width: 84px;
+  height: 95px;
+  background: #c7c6c3;
+}
+
+.ph--thumb span {
+  font-size: 11px;
+  color: #8a8986;
+}
+
+/* ---------- Splash ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 1.1s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.splash__name {
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  opacity: 0;
+  animation: splash-in 0.9s 0.15s ease forwards;
+}
+
+body.is-ready .splash {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-ready .splash__name {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.7s ease, transform 0.9s ease;
+  animation: none;
+}
+
+body.is-loading {
+  overflow: hidden;
+}
+
+@keyframes splash-in {
+  to { opacity: 1; }
+}
+
+/* ---------- Motion de entrada ---------- */
+/* Fade suave y unificado para cita y proyectos */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .splash,
+  .splash__name {
+    transition: none;
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .nav__link {
+    font-size: 14px;
+  }
+
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+
+  .bio__text {
+    padding-right: 32px;
+  }
+
+  .proj-body {
+    column-gap: 56px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 860px) {
+  :root {
+    --pad-x: 24px;
+  }
+
+  /* Cabecera + menú a pantalla completa */
+  .header {
+    align-items: center;
+    padding-top: 20px;
+  }
+
+  .brand {
+    position: relative;
+    z-index: 2;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header::before {
+    display: none;
+  }
+
+  .header::after {
+    height: 64px;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    padding: 108px var(--pad-x) 48px;
+    background: rgba(244, 243, 241, 0.88);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+
+  .header.is-menu-open .nav {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0s;
+  }
+
+  .header.is-menu-open::after {
+    opacity: 0;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .nav__link {
+    height: auto;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .nav__link[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+
+  .submenu {
+    position: static;
+    visibility: visible;
+    padding: 12px 0 2px;
+  }
+
+  .submenu li {
+    opacity: 1;
+  }
+
+  .submenu a {
+    font-size: 17px;
+    line-height: 32px;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  main {
+    padding-top: 44px;
+  }
+
+  /* Home */
+  .intro__quote {
+    margin-top: 72px;
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .work__label {
+    margin-left: 0;
+    margin-top: 72px;
+    text-align: center;
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    margin-top: 32px;
+  }
+
+  .col {
+    display: contents;
+  }
+
+  /* en móvil los proyectos siguen el orden Home (1), Home (2)... */
+  .project {
+    order: var(--i);
+  }
+
+  .project,
+  .project--inset,
+  .project--wide {
+    margin: 0;
+    width: 100%;
+  }
+
+  .project__title {
+    margin-top: 12px;
+  }
+
+  /* Páginas de obra */
+  .obra-intro__title {
+    margin-top: 72px;
+  }
+
+  .obra-intro__text {
+    margin-top: 24px;
+  }
+
+  .obra-row,
+  .obra-row--a,
+  .obra-row--b {
+    grid-template-columns: 1fr;
+    row-gap: 56px;
+    margin-top: 56px;
+  }
+
+  .obra-row--a {
+    margin-top: 48px;
+  }
+
+  .obra-row .project__title {
+    margin-top: 12px;
+  }
+
+  .page-obra + .footer {
+    margin-top: 72px;
+  }
+
+  /* Pintura / Investigación */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+    margin-top: 48px;
+  }
+
+  .gallery__row {
+    display: contents;
+  }
+
+  .gallery__item {
+    margin: 0;
+  }
+
+  /* Biografía */
+  .bio__quote {
+    margin-top: 72px;
+  }
+
+  .bio {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    margin-top: 40px;
+  }
+
+  .bio__text {
+    max-width: none;
+    padding-right: 0;
+  }
+
+  .taller__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+    margin-top: 56px;
+  }
+
+  .taller__item {
+    grid-column: auto !important;
+    grid-row: auto;
+    margin: 0;
+  }
+
+  .taller__item figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .page-bio + .footer {
+    margin-top: 72px;
+  }
+
+  /* Contacto */
+  .contact__grid {
+    grid-template-columns: 1fr;
+    row-gap: 56px;
+    margin-top: 24px;
+  }
+
+  .field {
+    margin-top: 36px;
+  }
+
+  /* Proyecto */
+  .proj-head {
+    padding-top: 72px;
+    gap: 24px;
+  }
+
+  .proj-head__drawing {
+    width: 80px;
+    height: 79px;
+    margin-right: 0;
+  }
+
+  .proj-body {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+    margin-top: 40px;
+  }
+
+  .proj-block {
+    grid-template-columns: 44px 1fr;
+    margin-bottom: 36px;
+  }
+
+  .proj-body__small {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .carousel {
+    margin-top: 72px;
+  }
+
+  .carousel__set {
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .carousel__item {
+    width: 62vw;
+  }
+
+  .proj-nav {
+    margin-top: 64px;
+  }
+
+  .proj-nav__inner {
+    height: 88px;
+  }
+
+  .proj-nav__link {
+    gap: 14px;
+    font-size: 15px;
+  }
+
+  /* Footer: sin fotos en móvil */
+  .footer {
+    margin-top: 72px;
+  }
+
+  .footer__thumbs {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .footer__thumbs {
+    flex-direction: row;
+  }
+
+  .footer__copy {
+    padding-top: 32px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="index.html" class="brand">
+      <span class="ph brand__logo" aria-label="Logo (1)"></span>
+      <span>Roberta Ferreira</span>
+    </a>
+
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+
+    <nav class="nav" id="nav-principal" aria-label="Principal">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--has-sub">
+          <a href="#" class="nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-obra">Obra</a>
+          <ul class="submenu" id="submenu-obra">
+            <li><a href="ceramica.html">Cerámica</a></li>
+            <li><a href="vajilla.html">Vajilla de autor</a></li>
+            <li><a href="#">Joyería</a></li>
+            <li><a href="#">Fotografía</a></li>
+            <li><a href="pintura.html">Pintura</a></li>
+          </ul>
+        </li>
+        <li class="nav__item"><a href="investigacion.html" class="nav__link">Investigación</a></li>
+        <li class="nav__item"><a href="biografia.html" class="nav__link">Biografía</a></li>
+        <li class="nav__item"><a href="#" class="nav__link">Ateliers</a></li>
+        <li class="nav__item"><a href="contacto.html" class="nav__link" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-obra">
+    <section class="contact">
+      <h1 class="obra-intro__title contact__title reveal">Contacto</h1>
+
+      <div class="contact__grid">
+        <div class="contact__info reveal">
+          <p class="contact__text">
+            Trabajo por encargo y en colaboración con restaurantes, estudios de interiorismo y otros creadores. Si buscas una pieza única, una vajilla para tu proyecto o quieres conocer el taller, estaré encantada de hablar contigo.
+          </p>
+          <ul class="contact__links">
+            <li><a href="tel:+34625378712">(+34) 625 37 87 12</a></li>
+            <li><a href="mailto:roberta@dterra.art">roberta@dterra.art</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" novalidate>
+          <p class="contact-form__lead">Si tienes una idea entre manos, ¡escríbeme!</p>
+
+          <label class="field">
+            <span class="sr-only">Nombre</span>
+            <input type="text" name="nombre" placeholder="¿Cuál es tu nombre?" autocomplete="name" required />
+          </label>
+
+          <label class="field">
+            <span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="¿Cuál es tu email?" autocomplete="email" required />
+          </label>
+
+          <label class="field field--area">
+            <span class="sr-only">Mensaje</span>
+            <textarea name="mensaje" rows="4" placeholder="Cuéntame" required></textarea>
+          </label>
+
+          <button type="submit" class="btn">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__info">
+      <p class="footer__tagline">Hecho a mano en Barcelona</p>
+      <ul class="footer__contact">
+        <li><a href="tel:+34625378712">(+34) 625 37 87 12</a></li>
+        <li><a href="mailto:roberta@dterra.art">roberta@dterra.art</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+      <p class="footer__copy">Roberta Ferreira © Todos los derechos reservados</p>
+    </div>
+
+    <div class="footer__thumbs">
+      <div class="ph ph--thumb" aria-label="Footer (1)"><span>Footer (1)</span></div>
+      <div class="ph ph--thumb" aria-label="Footer (2)"><span>Footer (2)</span></div>
+    </div>
+  </footer>
+
+  <script>
+    // Menú desplegable de "Obra": se abre al pasar el ratón o al hacer clic,
+    // y se cierra al salir de la cabecera, con Escape o clic fuera.
+    (function () {
+      var header = document.querySelector('.header');
+      var item = document.querySelector('.nav__item--has-sub');
+      var trigger = item.querySelector('.nav__link');
+      var hoverable = window.matchMedia('(hover: hover)').matches;
+      var mobile = window.matchMedia('(max-width: 860px)');
+      var closeTimer;
+
+      function open() {
+        if (mobile.matches) return;   // en móvil el submenú siempre está visible
+        clearTimeout(closeTimer);
+        header.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+      function close() {
+        header.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      if (hoverable) {
+        item.addEventListener('mouseenter', open);
+        header.addEventListener('mouseleave', function () {
+          closeTimer = setTimeout(close, 120);
+        });
+        header.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
+      }
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        header.classList.contains('is-open') ? close() : open();
+      });
+      item.addEventListener('focusin', open);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { close(); trigger.focus(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (!header.contains(e.target)) close();
+      });
+
+      // Menú móvil: botón "Menú" / "Cerrar" a pantalla completa
+      var toggle = header.querySelector('.menu-toggle');
+      function setMenu(isOpen) {
+        header.classList.toggle('is-menu-open', isOpen);
+        document.body.classList.toggle('menu-open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.textContent = isOpen ? 'Cerrar' : 'Menú';
+      }
+      toggle.addEventListener('click', function () {
+        setMenu(!header.classList.contains('is-menu-open'));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+      mobile.addEventListener('change', function () { setMenu(false); close(); });
+    })();
+
+    // Cursor: círculo pequeño que invierte los colores de lo que tiene debajo
+    (function () {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      var dot = document.createElement('div');
+      dot.className = 'cursor';
+      dot.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(dot);
+      document.documentElement.classList.add('has-cursor');
+
+      var x = -100, y = -100, cx = -100, cy = -100, shown = false;
+      document.addEventListener('mousemove', function (e) {
+        x = e.clientX; y = e.clientY;
+        if (!shown) { cx = x; cy = y; shown = true; dot.classList.add('is-visible'); }
+      });
+      document.addEventListener('mouseleave', function () {
+        dot.classList.remove('is-visible'); shown = false;
+      });
+      document.addEventListener('mouseover', function (e) {
+        var t = e.target;
+        dot.classList.toggle('is-text', !!t.closest('input, textarea'));
+        dot.classList.toggle('is-drag', !!t.closest('.carousel'));
+        dot.classList.toggle('is-link', !t.closest('.carousel') && !!t.closest('a, button, label, .menu-toggle'));
+      });
+      document.addEventListener('mousedown', function () { dot.classList.add('is-down'); });
+      document.addEventListener('mouseup', function () { dot.classList.remove('is-down'); });
+
+      (function loop() {
+        cx += (x - cx) * 0.28;
+        cy += (y - cy) * 0.28;
+        dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    // Fotos automáticas: cada recuadro busca en la misma carpeta un archivo
+    // con su nombre, p. ej. "Home (1).jpg" o "Footer (2).png".
+    // Si no lo encuentra, se queda el recuadro gris.
+    (function () {
+      var extensions = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+      var pending = [];
+
+      document.querySelectorAll('.ph[aria-label]').forEach(function (ph) {
+        var name = ph.getAttribute('aria-label');
+        var i = 0;
+        var done;
+        pending.push(new Promise(function (resolve) { done = resolve; }));
+
+        function tryNext() {
+          if (i >= extensions.length) { done(); return; } // sin foto: recuadro gris
+          var img = new Image();
+          img.className = 'ph__img';
+          img.alt = name;
+          img.decoding = 'async';
+          img.onload = function () {
+            ph.appendChild(img);
+            ph.classList.add('has-img');
+            done();
+          };
+          img.onerror = function () { i++; tryNext(); };
+          img.src = encodeURI(name + '.' + extensions[i]);
+        }
+        tryNext();
+      });
+
+      // Promesa que se cumple cuando todas las fotos han cargado (o no existen)
+      window.photosReady = Promise.all(pending);
+    })();
+
+    // Cabecera fija: franja desenfocada en cuanto hay scroll
+    (function () {
+      var header = document.querySelector('.header');
+      function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 10);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+
+    // Entrada sin splash: todo aparece a la vez cuando las fotos están
+    // listas (máximo 1,5 s de espera).
+    (function () {
+      var maxTime = new Promise(function (r) { setTimeout(r, 1500); });
+      Promise.race([window.photosReady || Promise.resolve(), maxTime]).then(function () {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-in');
+        });
+      });
+    })();
+
+    // Formulario de contacto: abre el correo con el mensaje ya escrito
+    (function () {
+      var form = document.querySelector('.contact-form');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        var name = form.nombre.value.trim();
+        var email = form.email.value.trim();
+        var msg = form.mensaje.value.trim();
+        var subject = 'Mensaje desde la web' + (name ? ' — ' + name : '');
+        var body = msg + '\n\n' + name + '\n' + email;
+        window.location.href = 'mailto:roberta@dterra.art'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+        form.classList.add('is-sent');
+      });
+    })();
+  </script>
+</body>
+</html>
